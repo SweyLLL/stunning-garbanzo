@@ -1,0 +1,32 @@
+name: Hodinové odeslání poptávky
+
+on:
+  schedule:
+    # Spustí se každou hodinu v 0. minutě (čas je v UTC)
+    - cron: '0 * * * *'
+  # Umožní skript spustit ručně jedním kliknutím na GitHubu
+  workflow_dispatch:
+
+jobs:
+  odeslat-poptavku:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+
+    steps:
+      - name: Stažení repozitáře
+        uses: actions/checkout@v4
+
+      - name: Nastavení Pythonu
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalace knihoven a prohlížeče Chromium
+        run: |
+          pip install -r requirements.txt
+          playwright install --with-deps chromium
+
+      - name: Spuštění skriptu
+        env:
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+        run: python odeslat_formular.py
