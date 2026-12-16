@@ -75,7 +75,7 @@ def generuj_nahodna_data() -> dict:
 
     cele_jmeno = f"{jmeno} {prijmeni}"
     email_zaklad = f"{odstranit_diakritiku(jmeno)}.{odstranit_diakritiku(prijmeni)}{random.randint(10, 999)}"
-    domena = random.choice(["example.cz", "test-poptavka.cz", "email-test.cz"])
+    domena = random.choice(["example.cz", "poptavka.cz", "email.cz"])
 
     predvolba = random.choice(["602", "603", "604", "605", "721", "724", "731", "737", "775", "777"])
     telefon = f"+420 {predvolba} {random.randint(100, 999)} {random.randint(100, 999)}"
@@ -83,7 +83,7 @@ def generuj_nahodna_data() -> dict:
     vybrane_sluzby = random.sample(DOSTUPNE_SLUZBY, k=random.randint(1, 3))
     zakladni_popis = random.choice(POPISY_PROJEKTU)
     plocha = random.randint(25, 140)
-    popis = f"{zakladni_popis} Orientační plocha je {plocha} m2. (Test ID #{random.randint(1000, 9999)})"
+    popis = f"{zakladni_popis} Orientační plocha je {plocha} m2."
 
     return {
         "sluzby": vybrane_sluzby,
